@@ -1,0 +1,2 @@
+operation,repository_path,sha256_before,sha256_after,purpose
+MODIFY,supply-chain-agent-actions/src/test/java/dev/supplychain/agent/actions/LearningActionCatalogTest.java,63f79870187e45cdf4d2f3d31beb07e1752252502ba89e419dfd51ccaa8a7408,ab4578ef67b639f08f1dd666f12cab0c2f5bd801e2de146ad4085c964153c46a,Import the public LearningActionCatalog from its actual internal.learning package so the new catalog test compiles

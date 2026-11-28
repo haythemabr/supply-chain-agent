@@ -1,0 +1,173 @@
+{
+  "project": "Supply-Chain Disruption Management Agent",
+  "assessment": "As-built CoALA and Fan & Lan conformance candidate after GAP-01–GAP-05 implementation, layered over owner-confirmed F-01–F-04",
+  "assessment_date": "2026-11-21",
+  "source_reconstruction": {
+    "base_archive": {
+      "name": "supply-chain-agent-main (6).zip",
+      "sha256": "ea765285e4a20520bd51cf49abaa02dedc8382015fce325862b4ab86dc1894a6"
+    },
+    "overlays_in_order": [
+      {
+        "name": "M8_PREB7_F01_F02_B4_METHOD_AUTHORITY_AND_B6_PLANNER_DOWNSHIFT_CHANGESET_ONLY_2026-11-21.zip",
+        "sha256": "a05ed45d02d9a3c141f4f21d2b1924ddcc57c1f13779032b28a5f7146a08593a",
+        "scope": "F-01 B4 method authority; F-02 B6 planner budget downshift"
+      },
+      {
+        "name": "M8_PREB7_F03_F04_GOVERNED_RECOVERY_MEMORY_AND_B3_COALITION_COMPETITION_CHANGESET_ONLY_2026-11-21.zip",
+        "sha256": "27a16c8869f2e4eb54cbb00007a405e84caff6799bc6af04abee1ce3a5fe5d01",
+        "scope": "F-03 governed B2 recovery procedure staging; F-04 B3 coalition competition"
+      },
+      {
+        "name": "GAP-01–GAP-05 implementation candidate",
+        "sha256": "see release changeset and full-source sidecars created with this delivery",
+        "scope": "B1 verified-use learning; B2 future-cycle reuse; B3 coalition outcome learning; B4 full intention contract; B6 calibration and directives"
+      }
+    ],
+    "source_tree_sha256": "098efbeb15fee34fe27186641511ca063ae72ba61b78be6dd82fdc1d9dc4ad24",
+    "source_tree_hash_definition": "SHA-256 over sorted repository-relative paths and per-file SHA-256 digests, excluding generated delivery/assessment records (root README.md, CHANGE_MANIFEST.csv, SHA256SUMS.txt, VALIDATION_REPORT.md, CONFORMANCE_SOURCE_BASELINE_MANIFEST.csv and CONFORMANCE_ASSESSMENT_METADATA.json), .git and build output.",
+    "source_tree_file_count": 806,
+    "git_commit_sha": "not supplied",
+    "hosted_ci_run_id_or_url": "not supplied; owner-confirmed green after combined GAP-01–GAP-05 + CI Fix 1–3 candidate",
+    "manifest_file_count": 800,
+    "ci_fix_overlays": [
+      {
+        "name": "M8_PREB7_GAP01_GAP05_CI_FIX1_INITIAL_B6_ASSESSMENT_ORDER_CHANGESET_ONLY_2026-11-21.zip",
+        "sha256": "8b578943730caaad947b576ead1107bb2f47330bf72c59aef23b5fa63dbe8925",
+        "scope": "B6 initial uncertainty assessment now precedes B1 retrieval; refresh after retrieval."
+      },
+      {
+        "name": "M8_PREB7_GAP01_GAP05_CI_FIX2_B4_PLANNER_SESSION_PRESERVATION_CHANGESET_ONLY_2026-11-21.zip",
+        "sha256": "a6cb04767f90fcc66897db8724b02ab7d78a7ad746a4d93c51d8d16e31654e85",
+        "scope": "Preserve planner session for version-only active-plan binding; clear it for authority changes and explicit reconsideration/method changes."
+      },
+      {
+        "name": "M8_PREB7_GAP01_GAP05_CI_FIX3_B4_INTENTION_VERSION_ASSERTION_CHANGESET_ONLY_2026-11-21.zip",
+        "sha256": "3ac7019ac8ef54f4bace929596ab74f2c9d0b1cacf14817be111d4b2851420e3",
+        "scope": "Correct full-graph lifecycle test to expect post-binding intention version increment."
+      }
+    ],
+    "current_code_tree_sha256": "64c7b12fb41ef2093f94bf7815966259d62d351fe0472f9842b4e35953ca43cc",
+    "current_code_tree_file_count": 719,
+    "candidate_freeze_record": "docs/research/M8-GAP01-GAP05-CANDIDATE-FREEZE.md",
+    "candidate_freeze_manifest": "docs/research/M8-GAP01-GAP05-CANDIDATE-FREEZE-MANIFEST.json",
+    "current_code_tree_candidate_id": "M8-GAP01-GAP05-B3-SHADOW-OVERLAY-CI-FIX3",
+    "current_code_tree_ci_status": "PENDING_HOSTED_CI_AFTER_B3_SHADOW_OVERLAY_FIX3",
+    "blocking_prerequisites": []
+  },
+  "inventory": {
+    "maven_modules": 11,
+    "pom_files": 12,
+    "production_java_files_under_module_source_roots": 495,
+    "test_java_files_under_module_source_roots": 74,
+    "additional_root_src_java_files": 2,
+    "additional_root_src_java_files_status": "uncompiled legacy shadow copies outside the 11 Maven modules; source-hygiene GAP-10",
+    "total_java_files": 571,
+    "postgresql_migration_head": "V015",
+    "postgresql_migration_count": 15,
+    "migration_locations": {
+      "V001": "supply-chain-agent-memory/src/main/resources/db/migration",
+      "V002-V015": "supply-chain-agent-infrastructure-postgres/src/main/resources/db/migration"
+    },
+    "repository_file_count": 810
+  },
+  "validation": {
+    "previous_f01_f04_hosted_ci": "owner-confirmed green",
+    "gap01_gap05_hosted_ci": "OWNER-CONFIRMED GREEN after CI Fix 3; workflow URL/run ID/commit SHA/full test summary not supplied",
+    "maven_reactor_rerun_by_assessor": false,
+    "java21_compilation": "PASS: eight framework-neutral production modules, including changed runtime decision/lifecycle sources",
+    "postgresql_java_compilation": "PASS: 37 sources; six classes requiring unavailable HikariCP/pgJDBC/LangGraph4j dependencies excluded",
+    "targeted_tests": {
+      "runtime": {
+        "passed": 48,
+        "failed": 0
+      },
+      "mechanism_planning": {
+        "passed": 83,
+        "failed": 0
+      },
+      "migration_parsing": {
+        "passed": 9,
+        "failed": 0
+      },
+      "total_passed": 140,
+      "total_failed": 0,
+      "runner": "lightweight JUnit-compatible runner; not Maven Surefire/JUnit"
+    },
+    "static_guards": {
+      "scripts/verify-m8-b5-architecture.py": "PASS",
+      "scripts/verify-m8-r2-evidence.py": "PASS",
+      "scripts/verify-m8-preb7-f03-f04.py": "PASS"
+    },
+    "postgresql_migrations": "V001–V015; parser checks passed for added V013–V015 and migration runner registration",
+    "experimental_evidence": "No verified real-world outcome corpus; no confirmatory independent matched results yet; B1/B3 policy activation remains SHADOW/DISABLED",
+    "uncertainty_calibration": "NOT_CALIBRATED; calibration lifecycle and controls exist, but no real labelled target corpus or active validated profile",
+    "limitations": "Owner-confirmed hosted Maven CI green after CI Fix 3. This environment did not independently rerun the Maven reactor. No independent matched experiments, calibration or transfer evaluations have been run.",
+    "latest_hosted_ci_observation": {
+      "run_started_at": "2026-11-22T22:56:01Z",
+      "result": "BUILD_FAILURE_DURING_EVALUATION_TEST_COMPILE",
+      "modules_succeeded_before_failure": 11,
+      "evaluation_production_sources_compiled": 106,
+      "evaluation_test_sources_compiled_attempted": 20,
+      "evaluation_compilation_errors": 1,
+      "failure_file": "supply-chain-agent-evaluation/src/test/java/dev/supplychain/agent/evaluation/M8B4FullGraphWorkflowTest.java",
+      "failure_line": 252,
+      "missing_api": "FullGraphExperimentRunObservation.effectiveInputFingerprint()",
+      "evaluation_tests_executed": false,
+      "tests_passed_in_preceding_modules": 418,
+      "interpretation": "The supplied log proves the sole reported failure is an incomplete propagation of effective-input provenance into the per-arm run observation contract. It does not prove evaluation tests or the full reactor pass."
+    }
+  },
+  "conformance_verdict": {
+    "coala": "strong core architecture and selected learning/retrieval paths; complete selected-application learning-action surface and durable full-host/outer-cycle scope remain GAP-07/GAP-08",
+    "fan_lan": "integrated adapted B1/B2/B3/B4/B6 source/control paths; B1/B3 empirical activation and B6 calibrated runtime remain evidence-gated; B5 is closed as a residual but GraSP-like governor is required for full §VI-E synthesis-runtime claim",
+    "gap01_gap05": "source/control-path implementation accepted for this increment after owner-confirmed hosted CI green; independent empirical acceptance remains open under GAP-09",
+    "total_paper_conformance": "not claimed",
+    "book_writing_authorized": false,
+    "reason": "Owner requires total implementation/conformance acceptance; GAP-06 through GAP-10 and independent matched experiments/calibration/transfer remain open"
+  },
+  "conformance_matrix_rows": 30,
+  "experiment_protocol": {
+    "protocol_id": "M8-GAP01-05-IEP-1.1",
+    "status": "PREREGISTERED_LOCKED_WITH_IMPLEMENTATION_AMENDMENT_2026-11-22",
+    "confirmatory_harness_available": true,
+    "protocol_path": "docs/research/M8-GAP01-GAP05-INDEPENDENT-EXPERIMENT-PROTOCOL.md",
+    "split_register_path": "docs/research/M8-GAP01-GAP05-EXPERIMENT-SPLIT-REGISTER.csv",
+    "legacy_development_scenarios_excluded": 25,
+    "training_episodes_target": 280,
+    "confirmatory_holdout_episodes_target": 280,
+    "family_transfer_episodes_target": 210,
+    "blocking_prerequisites": [
+      "hosted Maven/PostgreSQL CI qualification of the effective-input provenance CI Fix 2 candidate",
+      "provision seven externally controlled Ed25519 public keys with separately governed private-key custody",
+      "one-unit deterministic TRAIN qualification and independently verified safety evidence",
+      "concrete B1/B2/B3 outcome sources and B6 simulator-label producer with independent attestations",
+      "complete typed TRAIN bundle codec read-back qualification and signed CI freeze attestation"
+    ],
+    "confirmatory_runs_executed": false,
+    "training_artifact_builder_available": true,
+    "independent_mechanism_evidence_verification_available": true,
+    "independent_simulator_replay_available": true,
+    "shared_synthetic_memory_scope": "tenant:m8-experiment:shared-research-v2",
+    "mechanism_specific_holdout_batch_available": true,
+    "holdout_batch_executed": false,
+    "training_artifact_bundle_built": false,
+    "transfer_runner_available": false,
+    "inferential_analysis_available": false
+  },
+  "research_pipeline_candidate": {
+    "candidate_id": "M8-GAP01-GAP05-B3-SHADOW-OVERLAY-CI-FIX3",
+    "code_tree_sha256": "64c7b12fb41ef2093f94bf7815966259d62d351fe0472f9842b4e35953ca43cc",
+    "file_count": 719,
+    "git_commit": "NOT_AVAILABLE",
+    "hosted_ci_conclusion": "PENDING_HOSTED_CI_AFTER_B3_SHADOW_OVERLAY_FIX3",
+    "parent_candidate_id": "M8-GAP01-GAP05-EXPERIMENT-HOST-TRUSTED-VERIFIERS-CI-INVENTORY-FIX1",
+    "fingerprint_algorithm": "SHA-256 over sorted UTF-8 path NUL per-file SHA-256 newline records; Java and Python implementations are parity-tested",
+    "known_unverified_items": [
+      "Full Maven/Surefire reactor and PostgreSQL integration not run for the B3 SHADOW overlay CI Fix 3 candidate",
+      "No real TRAIN evidence collected",
+      "No external issuer public keys provisioned for the project",
+      "A populated typed TRAIN bundle archive read-back has not yet been exercised"
+    ]
+  }
+}

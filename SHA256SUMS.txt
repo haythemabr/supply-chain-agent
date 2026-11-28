@@ -1,0 +1,2 @@
+380dc7b062819084d825fddc4aad84743b17c1836c4ea6026650cc771ab5d448  supply-chain-agent-mechanisms/src/main/java/dev/supplychain/agent/mechanisms/b1/B1MemoryFeatureLearningService.java
+3b2d5c8ec09e1b528b705e8b2ed90f31e6bfb2bfffb115e16775f3ed47fa38b7  supply-chain-agent-mechanisms/src/test/java/dev/supplychain/agent/mechanisms/b1/B1MemoryFeatureLearningServiceTest.java

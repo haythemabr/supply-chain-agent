@@ -1,0 +1,25 @@
+package dev.supplychain.agent.actions.api;
+
+/** Small, explicit capability vocabulary. Capabilities are issued by trusted application code. */
+public enum Capability {
+    MEMORY_RETRIEVE,
+    MEMORY_UPDATE_WORKING,
+    MEMORY_RECORD_EPISODE,
+    MEMORY_VERIFY_EPISODE,
+    MEMORY_REJECT_EPISODE,
+    MEMORY_PROPOSE_SEMANTIC,
+    MEMORY_REVIEW_SEMANTIC,
+    MEMORY_STAGE_PROCEDURE,
+    MEMORY_REVIEW_PROCEDURE,
+    MEMORY_ACTIVATE_PROCEDURE,
+    REASONING_INVOKE,
+    SUPPLIER_READ,
+    INVENTORY_READ,
+    ORDER_READ,
+    SHIPMENT_READ,
+    QUALITY_READ,
+    SHIPMENT_REROUTE,
+    INVENTORY_RESERVE,
+    INVENTORY_RELEASE,
+    PURCHASE_ORDER_PLACE
+}
