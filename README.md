@@ -1,48 +1,99 @@
-# B1 learned utility scale fix — M8-B5 inventory-safe replacement
+# Supply Chain Agentic System
 
-## Why this replacement package exists
+**A Java 21 engineering reference for building reliable AI agents using CoALA, LangChain4j, and LangGraph4j.**
 
-The previous B1 fix package added a new JUnit `@Test` method. The M8-B5 architecture verifier intentionally freezes the Mechanisms test inventory at 125 annotated methods, and the tracked inventory CSV also records 125. CI therefore correctly reported 126 actual methods versus 125 expected and recorded.
+[![Java](https://img.shields.io/badge/Java-21-orange)](https://www.oracle.com/java/)
+[![LangChain4j](https://img.shields.io/badge/LangChain4j-AI%20Integration-blue)](https://docs.langchain4j.dev/)
+[![LangGraph4j](https://img.shields.io/badge/LangGraph4j-Agent%20Orchestration-purple)](https://github.com/bsorrentino/langgraph4j)
 
-This package fixes the delivery mistake without weakening or changing the inventory guard. The regression assertions are merged into the pre-existing verified-outcome test rather than creating an additional test method.
+## Overview
 
-## Exact baseline
+This repository implements an agentic supply-chain application as an executable engineering reference for studying how cognitive architectures and agent mechanisms can be translated into a structured Java system.
 
-- Repository archive: `supply-chain-agent-main (9).zip`
-- Baseline archive SHA-256: `cf300670b0bca3082400b5711fa3d1db1ea9c280625720834ace0332129512f4`
-- This package supersedes `B1_LEARNED_UTILITY_SCALE_FIX_CHANGESET_ONLY.zip`.
-- Apply by extracting at the repository root. It also applies cleanly over the earlier B1 package because it replaces the same two paths with the corrected final contents.
+The project is grounded in two complementary foundations:
 
-## Changes — exactly two application files
+- **CoALA (Cognitive Architectures for Language Agents):** a framework for understanding agent architecture through memory, actions, and decision-making.
+- **Fan & Lan's analysis of LLM-agent mechanisms:** a mechanism-oriented perspective on how agent capabilities can be designed and implemented.
 
-1. `supply-chain-agent-mechanisms/src/main/java/dev/supplychain/agent/mechanisms/b1/B1MemoryFeatureLearningService.java`
-   - Preserves provider-supplied task-scale `expectedDownstreamUtility` during candidate enrichment.
-   - Continues to enrich access/verified-use history and cue-association strengths.
-   - Leaves the normalized [0,1] outcome statistic persisted separately.
+Rather than treating an agent as a simple prompt-and-response loop, this project explores how to engineer agents that maintain state, retrieve and use memories, plan actions, handle impasses, preserve intentions, and recover from uncertain outcomes.
 
-2. `supply-chain-agent-mechanisms/src/test/java/dev/supplychain/agent/mechanisms/b1/B1MemoryFeatureLearningServiceTest.java`
-   - Does not add a new JUnit `@Test` method.
-   - Extends the pre-existing verified-outcome test with a provider utility of `12.0`, while the persisted normalized outcome statistic is `1.0`.
-   - Asserts that access history and cue associations still enrich the candidate, provider utility remains `12.0`, and normalized outcome utility remains persisted as `1.0`.
+The supply-chain domain provides a concrete environment in which these ideas can be implemented and tested.
 
-## Inventory compatibility
+## What This Project Demonstrates
 
-The Mechanisms module inventory remains exactly `(166 production Java files, 12 test sources, 125 annotated test methods/factories, 12 annotated test classes, 0 helper sources)`.
+The implementation explores several interconnected engineering concerns:
 
-No change is made to:
+- **Cognitive architecture:** explicit separation of memory, decision-making, internal actions, and external actions.
+- **Structured memory:** working, episodic, semantic, and procedural memory.
+- **Memory retrieval:** relevance and utility considerations for selecting information.
+- **Planning and reasoning:** sequential reasoning and bounded search-inspired approaches.
+- **Impasses and recovery:** representing unresolved situations and routing them through explicit resolution paths.
+- **Workspace management:** competition for access to the agent's active reasoning context.
+- **Intention management:** distinguishing persistent intentions from the methods used to execute them.
+- **Governance:** controlling which actions are permitted and under what conditions.
+- **Reliable execution:** handling uncertain outcomes, reconciliation, and observations without blindly repeating potentially completed actions.
 
-- `scripts/verify-m8-b5-architecture.py`
-- `docs/phase8/M8-TEST-INVENTORY.csv`
-- Any Maven POM, CI workflow, SQL migration, evaluator, fixture, B3 code, or other application source.
+The implementation is accompanied by tests that examine both individual components and important end-to-end execution paths.
 
-## Validation performed
+## Architecture and Technology
 
-- Java 21 compilation of 339 production sources across Domain, Memory, Core, Simulator, Actions and Mechanisms: PASS.
-- Both methods in `B1MemoryFeatureLearningServiceTest` compiled and executed in a temporary local assertion harness: 2/2 PASS. This is not the JUnit engine.
-- `python3 scripts/verify-m8-b5-architecture.py`: PASS; includes source/test inventory, module graph, framework dependency and workflow-mirror checks.
-- Module inventory independently recomputed and compared with both the verifier expectation and CSV: PASS `(166, 12, 125, 12, 0)`.
-- Maven/JUnit and GitHub Actions were not run in this environment; GitHub Actions remains the authoritative CI check.
+| Technology | Responsibility |
+|---|---|
+| Java 21 | Application language and runtime |
+| LangChain4j | Language-model integration and related abstractions |
+| LangGraph4j | Graph-based workflow orchestration |
+| Maven | Build and dependency management |
+| PostgreSQL | Durable persistence where configured |
 
-## Apply
+The responsibilities of the frameworks are deliberately separated:
 
-Extract this ZIP at the repository root, allowing the two Java files to overwrite their earlier versions. Do not modify the architecture verifier or inventory CSV to accommodate the previous count of 126.
+- **LangGraph4j** coordinates application workflow, state transitions, execution cycles, and graph composition.
+- **LangChain4j** provides language-model integration and related capabilities.
+- **Domain services** enforce business rules, feasibility, and action authority.
+- **Cognitive components** implement memory, retrieval, planning, and decision-making as independently testable application components.
+
+The orchestration framework is not treated as the implementation of every reasoning algorithm. Planning and decision-making remain explicit components with their own responsibilities.
+
+## Domain: Supply-Chain Simulation
+
+The application uses a deterministic supply-chain simulation to exercise agent behavior.
+
+The simulated environment provides a controlled setting for examining decisions and their consequences without depending on live external business systems.
+
+This makes it possible to test important execution scenarios, including:
+
+- Planning a supply-chain operation.
+- Requesting and processing approval.
+- Executing an authorized inventory reservation.
+- Handling a lost acknowledgement.
+- Representing an uncertain external outcome.
+- Reconciling the outcome without blindly redispatching the action.
+- Incorporating new observations into a subsequent decision cycle.
+
+**Important:** This repository does not connect to live ERP, warehouse, supplier, carrier, or order-management systems. The simulator is an intentional part of the engineering reference.
+
+## Design Principles
+
+The implementation follows several principles:
+
+1. **Explicit responsibilities:** cognitive architecture, orchestration, domain logic, and model integration have distinct responsibilities.
+2. **Domain authority:** an LLM or workflow graph does not independently establish business truth or authorize domain actions.
+3. **Controlled execution:** external actions are subject to explicit validation and authorization.
+4. **Recoverability:** uncertain outcomes are represented explicitly rather than treated automatically as failures or successes.
+5. **Testability:** important mechanisms are designed to be examined independently and through integration tests.
+6. **Traceability:** implementation decisions are connected to architectural concepts and agent mechanisms.
+
+## Getting Started
+
+### Prerequisites
+
+- Java 21
+- Git
+- A compatible operating system with a shell
+- Internet access for the initial Maven dependency downloads
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/haythemabr/supply-chain-agent.git
+cd supply-chain-agent
